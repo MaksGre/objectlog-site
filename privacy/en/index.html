@@ -30,9 +30,45 @@
       <p>ObjectLog works without registration or an account. Client, job site, work, photo, report,
         professional profile, and app settings data is stored locally on the user's device.</p>
       <p>ObjectLog does not upload this data to its own server. The user decides what to export or send through
-        the iOS share sheet, such as a PDF report, a business card image, or a contact.</p>
+        the system share sheet, such as a PDF report, a business card image, or a contact.</p>
 
-      <h2>Access to device features</h2>
+      <h2 id="device-backups">Device backups</h2>
+      <p>If you enable device backups, Android or iOS may include ObjectLog data in a backup.
+        This can include client names and phone numbers, site addresses, work records, photos,
+        PDF reports, your professional profile, and settings. When you change phones, the system
+        may transfer this data to your new device.</p>
+      <p>Android may store backups in your Google Account. On iOS, backups may be stored in iCloud.
+        The ObjectLog developer cannot access these backups. You can manage them in your
+        <a href="https://support.google.com/android/answer/2819582?hl=en">Android</a> or
+        <a href="https://support.apple.com/en-us/108922">iCloud</a> settings.</p>
+      <p>You may not be able to restore every record. For example, if the ObjectLog data eligible for
+        <a href="https://developer.android.com/identity/data/autobackup">Android Auto Backup</a>
+        exceeds 25 MB, Android does not create a new cloud backup of the app. This limit does not
+        restrict the size of your journal on your phone.</p>
+
+      <h2>Feedback on Android and iOS</h2>
+      <p>When you tap “Contact developer”, ObjectLog opens a draft in your email app. The draft includes
+        the ObjectLog version and your Android or iOS version. ObjectLog does not automatically attach
+        records or photos. You can edit, send, or discard the message. If email is unavailable, you can
+        copy the developer’s email address.</p>
+
+      <h2>Access to Android features</h2>
+      <p>In the Android test version, you can open the camera or select a photo using the system photo
+        picker. ObjectLog saves a copy of the chosen photo for a site or work record. Tapping a client’s
+        phone number passes it to the phone app. When you share a file, you choose which app receives
+        it. Links to help pages open in an external browser.</p>
+      <p>When you choose “Open in Contacts”, ObjectLog requests access to Android contacts to find
+        the client on your device. If the client has a phone number, ObjectLog looks for an exact number
+        match. Otherwise, it searches by full name or company name. If several contacts match, you choose
+        which one to open. ObjectLog does not save a link to the contact or upload your address book.</p>
+      <p>When you choose “Use Current Location”, ObjectLog requests location access while you use the app.
+        The Android system geocoder uses your coordinates to find an address and may send them
+        to the geocoding provider on your device. ObjectLog does not track your location in the background
+        or store coordinates in the journal. You can edit the address before saving it or enter it manually
+        without granting location access.</p>
+      <p>AppMetrica analytics is disabled in standard ObjectLog test builds for Android.</p>
+
+      <h2>Access to iOS features</h2>
       <p>The app may request access only for actions selected by the user:</p>
       <ul>
         <li>Photos and Camera — to add photos to work records or reports;</li>
@@ -43,24 +79,39 @@
         system. Reverse geocoding is performed by Apple system services and is subject to Apple's terms and
         privacy policy.</p>
 
-      <h2>Address suggestion service</h2>
-      <p>When the user enters an address and uses suggestions, the entered text is sent to DaData to find
-        matching addresses. Photos, contacts, and work record contents are not sent to this service.</p>
+      <h2>Address suggestions on iOS and Android</h2>
+      <p>In versions with address suggestions enabled, ObjectLog automatically sends the text you enter
+        to DaData to find matching addresses. This happens 350 ms after your last edit if at least three
+        characters remain after trimming leading and trailing spaces, even before you choose a suggestion.</p>
+      <p>In the updated editor, opening a saved address without editing it or choosing a suggestion
+        does not trigger a request. Earlier iOS versions could also send a request when you opened an address.
+        Filling in an address from your location does not trigger a DaData request. If you then edit the text,
+        the same suggestion rules apply. ObjectLog does not send coordinates, photos, contacts, or work
+        records to DaData.</p>
       <p>DaData processes the request under its
         <a href="https://dadata.ru/privacy/">privacy policy</a>.</p>
       <p>An address can be entered manually without selecting a suggestion.</p>
 
       <h2>Analytics and diagnostics</h2>
+      <p>The iOS app and the planned public Android release share an AppMetrica project so
+        we can compare usage across platforms. The developer uses a separate Android build
+        called ObjectLog Test to verify analytics and diagnostics. It sends events, device information
+        and crash reports to a separate AppMetrica project. We exclude these data from platform comparisons.</p>
       <p>ObjectLog uses AppMetrica to understand how the app is used, measure performance, and diagnose errors.
         The service may process technical and diagnostic data, including:</p>
       <ul>
         <li>events describing the use of app features;</li>
-        <li>app version, device model, iOS version, language, and region;</li>
+        <li>app version, device model, operating system version, language, and region;</li>
         <li>technical app and device identifiers;</li>
         <li>performance measurements;</li>
         <li>crash and error information;</li>
         <li>technical network data, including the IP address received by the service during a connection.</li>
       </ul>
+      <p>On Android, AppMetrica may receive the installation source and an identifier for
+        a group of apps (App Set ID). Advertising identifier collection is disabled.
+        Event parameters may indicate how many photos you selected for a report and whether
+        you included your professional details. They exclude the photos, documents, job
+        descriptions, addresses, and contact details themselves.</p>
       <p>ObjectLog does not use this data for advertising, does not sell it, and does not request permission for
         advertising tracking. Location collection is disabled in AppMetrica.</p>
       <p>AppMetrica processes data under its
@@ -76,19 +127,23 @@
       <h2>Sharing with third parties</h2>
       <p>Data may be shared only in the following cases:</p>
       <ul>
-        <li>when the user explicitly exports or sends data through system features;</li>
-        <li>with AppMetrica for analytics, performance measurement, and diagnostics;</li>
-        <li>with DaData to provide suggestions for an address entered by the user;</li>
+        <li>with your backup provider if backups are enabled, or with another device during a
+          <a href="#device-backups">system data transfer</a>;</li>
+        <li>on both platforms, with the apps you use to make a call, compose an email, open a link, or share a file at your request;</li>
+        <li>on Android, with the system geocoder when you request the address of your current location;</li>
+        <li>on iOS, in the public Android release and in the separate ObjectLog Test build, with AppMetrica for analytics and diagnostics.</li>
+        <li>on both platforms, with DaData when address suggestions are enabled;</li>
         <li>with Apple when iOS system features are used, including geocoding, Photos, Camera, Contacts, and the
           share sheet.</li>
       </ul>
       <p>The developer does not sell personal data or share it for advertising.</p>
 
       <h2>Retention and deletion</h2>
-      <p>Local data remains on the device until the user deletes it in the app or removes the app. AppMetrica,
-        DaData, and Apple determine the retention periods for data they process under their respective policies.</p>
-      <p>Because ObjectLog does not create a server account or store a user database on its own server, local
-        data is deleted on the device. Questions about analytics data can be sent to the support address.</p>
+      <p>You can delete records in ObjectLog or remove the app along with its local data.
+        Deleting data on your phone may leave earlier backups intact. Check your backups in your
+        device or cloud service settings. Restoring an older backup may bring back deleted records.</p>
+      <p>Your backup provider, DaData, AppMetrica and, on iOS, Apple each set their own retention
+        periods for the data they receive. For questions about analytics data, contact support.</p>
 
       <h2>Security</h2>
       <p>Network requests use secure connections. However, no method of storage or transmission can guarantee
